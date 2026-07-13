@@ -1,0 +1,43 @@
+# zhiyu-media-skill
+
+知屿自媒体相关 Agent Skills 集合仓库。每个 Skill 独立成目录，可分别安装到 Codex / Claude Code / Cursor。
+
+仓库：https://github.com/smile199705/zhiyu-media-skill
+
+## 目录结构
+
+```text
+zhiyu-media-skill/
+├── README.md
+└── skills/
+    ├── creator-content-radar/     # 博主内容拆解雷达
+    │   ├── SKILL.md
+    │   └── references/
+    └── <下一个-skill>/            # 以后新增放这里
+```
+
+## 已收录
+
+| Skill | 说明 |
+|---|---|
+| `creator-content-radar` | 抖音 / 小红书 / 视频号：采集 → 本地标准化 → 博主/单帖雷达拆解 |
+
+## 新增 Skill 约定
+
+1. 在 `skills/<skill-name>/` 下放置完整 Skill（至少含 `SKILL.md`）。
+2. 更新本 README「已收录」表。
+3. `git add` → `commit` → `push`。
+
+命名：小写 + 连字符，与 `SKILL.md` frontmatter 的 `name` 一致。
+
+## 安装到本机 Agent
+
+```bash
+cp -R skills/creator-content-radar ~/.codex/skills/creator-content-radar
+cp -R skills/creator-content-radar ~/.claude/skills/creator-content-radar
+cp -R skills/creator-content-radar ~/.cursor/skills/creator-content-radar
+```
+
+## 合规
+
+各 Skill 须遵守「合规访问原则」：仅公开或本人有权数据、官方 API/导出；不绕过登录验证码与风控；不使用盗取/第三方凭证；遵守平台条款与速率限制。详见各 Skill 内文档。
