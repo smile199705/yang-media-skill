@@ -6,8 +6,11 @@
 .env
 .env.*
 *.pem
-*cookie*
-*token*
+# secret dumps only — do not ignore skill source like chrome_cookies.py
+*.cookies.json
+*cookies.txt
+*.token
+*tokens.json
 **/_cache/
 *.log
 **/__pycache__/
