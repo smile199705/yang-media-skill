@@ -11,9 +11,8 @@ zhiyu-media-skill/
 ├── README.md
 └── skills/
     ├── creator-content-radar/     # 博主内容拆解雷达
-    │   ├── SKILL.md
-    │   └── references/
-    └── <下一个-skill>/            # 以后新增放这里
+    ├── video-deconstruct/         # 视频拆解与可复刻点沉淀
+    └── <下一个-skill>/
 ```
 
 ## 已收录
@@ -21,6 +20,7 @@ zhiyu-media-skill/
 | Skill | 说明 |
 |---|---|
 | `creator-content-radar` | 抖音 / 小红书 / 视频号：采集 → 本地标准化 → 博主/单帖雷达拆解 |
+| `video-deconstruct` | 视频/博主深拆：逐字稿、双层拆解、移植评估、可复刻点沉淀 |
 
 ## 新增 Skill 约定
 
@@ -36,6 +36,9 @@ zhiyu-media-skill/
 cp -R skills/creator-content-radar ~/.codex/skills/creator-content-radar
 cp -R skills/creator-content-radar ~/.claude/skills/creator-content-radar
 cp -R skills/creator-content-radar ~/.cursor/skills/creator-content-radar
+cp -R skills/video-deconstruct ~/.codex/skills/video-deconstruct
+cp -R skills/video-deconstruct ~/.claude/skills/video-deconstruct
+cp -R skills/video-deconstruct ~/.cursor/skills/video-deconstruct
 ```
 
 ## 合规
