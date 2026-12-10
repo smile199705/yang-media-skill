@@ -58,6 +58,67 @@
         radial-gradient(circle at 58% 52%, transparent 45%, rgba(2, 5, 14, 0.68) 100%);
     }
 
+    /* Floating AR Hand Cursor & Pinch Progress Ring */
+    #ar-hand-cursor {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 58px;
+      height: 58px;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 35;
+      opacity: 0;
+      transition: opacity 0.25s ease, transform 0.12s ease;
+    }
+
+    #ar-hand-cursor.visible {
+      opacity: 1;
+    }
+
+    #ar-hand-cursor .cursor-core {
+      position: absolute;
+      inset: 16px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff8de 0%, rgba(245, 212, 135, 0.65) 55%, transparent 100%);
+      box-shadow: 0 0 22px #ffe8a3, 0 0 42px rgba(245, 212, 135, 0.75);
+    }
+
+    #ar-hand-cursor .cursor-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 232, 163, 0.68);
+      box-shadow: 0 0 18px rgba(245, 212, 135, 0.45);
+      animation: pulseRing 1.8s infinite ease-in-out;
+    }
+
+    #ar-hand-cursor.pinching .cursor-ring {
+      border-color: #4df0c0;
+      box-shadow: 0 0 28px #4df0c0;
+      transform: scale(0.76);
+    }
+
+    #ar-hand-cursor .cursor-label {
+      position: absolute;
+      top: 62px;
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(6, 12, 28, 0.82);
+      border: 1px solid rgba(245, 212, 135, 0.45);
+      color: var(--gold-bright);
+    }
+
+    @keyframes pulseRing {
+      0%, 100% { transform: scale(0.94); opacity: 0.75; }
+      50% { transform: scale(1.1); opacity: 1; }
+    }
+
+    /* Top Right Quick Toolbar */
     .top-toolbar {
       position: fixed;
       top: 22px;
@@ -94,6 +155,7 @@
       transform: translateY(-1px);
     }
 
+    /* Left Editorial Panel */
     .editorial-panel {
       position: fixed;
       top: 50%;
@@ -177,7 +239,31 @@
       line-height: 1.75;
       color: var(--text-muted);
       letter-spacing: 0.04em;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
+    }
+
+    /* Live Gesture Guide Card */
+    .gesture-guide-card {
+      background: rgba(12, 22, 46, 0.65);
+      border: 1px solid rgba(245, 212, 135, 0.28);
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      backdrop-filter: blur(14px);
+      font-size: 12px;
+      line-height: 1.7;
+      color: rgba(253, 248, 238, 0.88);
+    }
+
+    .gesture-guide-title {
+      font-size: 11px;
+      color: var(--gold);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
 
     .counter-card {
@@ -187,7 +273,7 @@
       padding: 12px 15px;
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
     }
 
@@ -240,14 +326,14 @@
       display: inline-flex;
       align-items: center;
       gap: 9px;
-      padding: 11px 22px;
+      padding: 10px 20px;
       border-radius: 999px;
       background: linear-gradient(135deg, rgba(245, 212, 135, 0.25), rgba(217, 56, 74, 0.22));
       border: 1px solid rgba(245, 212, 135, 0.72);
       color: #fff8eb;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 600;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       cursor: pointer;
       transition: all 0.25s ease;
       box-shadow: 0 0 24px rgba(245, 212, 135, 0.24);
@@ -263,7 +349,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 10px 16px;
+      padding: 9px 15px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.2);
@@ -279,16 +365,17 @@
       background: rgba(245, 212, 135, 0.12);
     }
 
+    /* Live Gesture Status Bar at Bottom (Indicators + Optional Fallback) */
     .bottom-dock {
       position: fixed;
-      bottom: 24px;
+      bottom: 22px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 20;
       display: flex;
       align-items: center;
       gap: 8px;
-      padding: 8px 12px;
+      padding: 7px 12px;
       border-radius: 999px;
       background: rgba(7, 13, 29, 0.74);
       border: 1px solid rgba(245, 212, 135, 0.3);
@@ -300,42 +387,43 @@
       overflow-x: auto;
     }
 
+    .dock-tag {
+      font-size: 11px;
+      color: var(--gold);
+      padding: 0 8px;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
+
     .dock-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 8px 15px;
+      padding: 7px 14px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.12);
-      color: rgba(253, 248, 238, 0.86);
-      font-size: 12.5px;
+      color: rgba(253, 248, 238, 0.82);
+      font-size: 12px;
       white-space: nowrap;
       cursor: pointer;
       transition: all 0.22s ease;
     }
 
-    .dock-pill:hover,
     .dock-pill.active {
-      background: linear-gradient(135deg, rgba(245, 212, 135, 0.26), rgba(244, 182, 168, 0.18));
-      border-color: var(--gold);
+      background: linear-gradient(135deg, rgba(245, 212, 135, 0.32), rgba(77, 240, 192, 0.18));
+      border-color: var(--gold-bright);
       color: #fff;
-      box-shadow: 0 0 16px rgba(245, 212, 135, 0.32);
+      box-shadow: 0 0 18px rgba(245, 212, 135, 0.38);
     }
 
-    .dock-divider {
-      width: 1px;
-      height: 20px;
-      background: rgba(245, 212, 135, 0.25);
-      margin: 0 2px;
-    }
-
+    /* Bottom-Right Camera Hand-Tracking PIP HUD */
     .cam-hud {
       position: fixed;
       right: 26px;
-      bottom: 24px;
+      bottom: 22px;
       z-index: 20;
-      width: 176px;
+      width: 210px;
       border-radius: 16px;
       background: var(--glass-bg);
       border: 1px solid var(--glass-border);
@@ -349,11 +437,11 @@
     .cam-preview-wrap {
       position: relative;
       width: 100%;
-      height: 104px;
+      height: 124px;
       border-radius: 10px;
       overflow: hidden;
       background: radial-gradient(circle at center, #111f3d 0%, #060b18 100%);
-      border: 1px solid rgba(245, 212, 135, 0.22);
+      border: 1px solid rgba(245, 212, 135, 0.26);
     }
 
     #webcam-video {
@@ -391,101 +479,31 @@
       margin-right: 5px;
     }
 
-    .photo-lightbox {
+    /* 3D Focused Photo Caption Banner */
+    .focused-photo-banner {
       position: fixed;
-      inset: 0;
-      z-index: 40;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(3, 7, 18, 0.72);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      bottom: 86px;
+      left: 50%;
+      transform: translateX(-50%) translateY(12px);
+      z-index: 25;
+      background: rgba(8, 15, 34, 0.84);
+      border: 1px solid rgba(245, 212, 135, 0.55);
+      border-radius: 999px;
+      padding: 8px 22px;
+      text-align: center;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 24px rgba(245, 212, 135, 0.25);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.32s ease;
+      transition: all 0.28s ease;
     }
 
-    .photo-lightbox.open {
+    .focused-photo-banner.show {
       opacity: 1;
-      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
     }
 
-    .polaroid-modal-card {
-      position: relative;
-      width: min(430px, 86vw);
-      background: #fffdf9;
-      border-radius: 14px;
-      padding: 18px 18px 26px 18px;
-      box-shadow:
-        0 28px 80px rgba(0, 0, 0, 0.75),
-        0 0 48px rgba(245, 212, 135, 0.45);
-      transform: scale(0.92) translateY(12px);
-      transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.2, 1);
-      color: #231b12;
-    }
-
-    .photo-lightbox.open .polaroid-modal-card {
-      transform: scale(1) translateY(0);
-    }
-
-    .polaroid-modal-img-wrap {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      border-radius: 8px;
-      overflow: hidden;
-      background: #101726;
-      margin-bottom: 16px;
-      box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.18);
-    }
-
-    .polaroid-modal-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .polaroid-modal-title {
-      font-family: "Noto Serif SC", "Cormorant Garamond", serif;
-      font-size: 20px;
-      font-weight: 700;
-      color: #2c1e10;
-      text-align: center;
-      margin-bottom: 6px;
-    }
-
-    .polaroid-modal-sub {
-      font-size: 13px;
-      color: #6e5a44;
-      text-align: center;
-      line-height: 1.5;
-    }
-
-    .polaroid-modal-nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 16px;
-      padding-top: 12px;
-      border-top: 1px solid rgba(110, 90, 68, 0.16);
-    }
-
-    .modal-btn {
-      padding: 6px 14px;
-      border-radius: 999px;
-      border: 1px solid rgba(110, 90, 68, 0.3);
-      background: #f8f2e7;
-      color: #3a2a18;
-      font-size: 12px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .modal-btn:hover {
-      background: #efe2cb;
-    }
-
+    /* Customization & Photo Manager Drawer */
     .custom-drawer {
       position: fixed;
       top: 0;
@@ -634,7 +652,7 @@
       .cam-hud {
         bottom: 84px;
         right: 16px;
-        width: 138px;
+        width: 160px;
       }
     }
   </style>
@@ -643,16 +661,26 @@
   <div id="canvas-container"></div>
   <div class="ambient-overlay"></div>
 
+  <!-- AR Floating Hand Cursor on 3D Screen -->
+  <div id="ar-hand-cursor">
+    <div class="cursor-ring"></div>
+    <div class="cursor-core"></div>
+    <div class="cursor-label" id="ar-cursor-label">🖐 手势追踪中</div>
+  </div>
+
+  <!-- 3D Photo Focused Banner -->
+  <div class="focused-photo-banner" id="focused-photo-banner">
+    <div style="font-size: 14px; font-weight: 600; color: var(--gold-bright);" id="banner-photo-title">我们的誓言 · The Day We Said I Do</div>
+    <div style="font-size: 11.5px; color: var(--text-muted); margin-top: 2px;" id="banner-photo-sub">👌 再次捏合切换下一张一周年照片 · ✊ 握拳放回圣诞树</div>
+  </div>
+
   <!-- Top Right Quick Controls -->
   <div class="top-toolbar" id="top-toolbar">
     <button class="icon-pill" id="btn-music" title="切换八音盒背景音乐">
       <span>🎵</span><span id="music-label">纪念日八音盒</span>
     </button>
-    <button class="icon-pill" id="btn-concept" title="查看 AI 生成的 2026 结婚一周年概念海报">
-      <span>🖼</span><span>一周年概念图</span>
-    </button>
     <button class="icon-pill" id="btn-drawer" title="定制祝福语与上传一周年照片">
-      <span>✨</span><span>定制祝福 & 照片</span>
+      <span>📷</span><span>上传一周年照片 & 定制</span>
     </button>
     <button class="icon-pill" id="btn-hide-ui" title="隐藏或显示界面面板">
       <span>👁</span><span id="hide-ui-label">纯净观赏</span>
@@ -674,8 +702,18 @@
     </div>
     <p class="hero-blessing" id="ui-blessing-text">
       愿此刻的星光，照亮与你有关的每个冬夜。<br/>
-      树间漂浮的每一张小照片，都是我们结婚第一年的闪光记忆。
+      无需点击按钮，对着镜头挥手即可隔空操控属于我们的圣诞树。
     </p>
+
+    <div class="gesture-guide-card">
+      <div class="gesture-guide-title">
+        <span>✨ 实时隔空手势指令</span>
+        <span id="live-gesture-pill" style="color: #4df0c0;">● 自动识别中</span>
+      </div>
+      <div>✊ <b>握拳</b>：收拢星光聚合成圣诞树　🖐 <b>张开五指</b>：散开为漫天星云</div>
+      <div>👌 <b>捏合</b>：把一周年拍立得飞到镜头前放大　🫶 <b>双手同框</b>：化作同心婚戒</div>
+      <div>👋 <b>手掌左右移动</b>：隔空拨动圣诞树与照片星云 360° 旋转</div>
+    </div>
 
     <div class="counter-card">
       <div class="counter-header">
@@ -705,60 +743,41 @@
     <div class="cta-row">
       <button class="primary-cta" id="btn-camera-toggle">
         <span>🖐</span>
-        <span id="camera-btn-text">开启摄像头手势互动</span>
+        <span id="camera-btn-text">摄像头手势自动开启中...</span>
       </button>
       <button class="secondary-cta" id="btn-quick-upload">
-        <span>📷</span>
+        <span>📸</span>
         <span>上传一周年照片</span>
       </button>
     </div>
   </aside>
 
-  <!-- Bottom Gesture & Mode Dock -->
+  <!-- Bottom Live Gesture Status Indicator Bar -->
   <nav class="bottom-dock" id="bottom-dock">
+    <span class="dock-tag">当前手势状态：</span>
     <button class="dock-pill active" data-formation="tree" id="mode-tree">
-      <span>✊</span><span>握拳聚合成树</span>
+      <span>✊</span><span>握拳 · 圣诞树聚合</span>
     </button>
     <button class="dock-pill" data-formation="nebula" id="mode-nebula">
-      <span>🖐</span><span>张掌散开星云</span>
+      <span>🖐</span><span>张掌 · 星云散开</span>
     </button>
     <button class="dock-pill" data-formation="rings" id="mode-rings">
-      <span>🫶</span><span>比心同心婚戒</span>
+      <span>🫶</span><span>双手 · 同心婚戒</span>
     </button>
     <button class="dock-pill" id="mode-pinch">
-      <span>👌</span><span>捏合放大纪念照</span>
-    </button>
-    <div class="dock-divider"></div>
-    <button class="dock-pill" id="dock-upload-btn">
-      <span>☁️</span><span>替换/上传照片 (<span id="photo-count-badge">6</span>)</span>
+      <span>👌</span><span>捏合 · 3D 飞出纪念照 (<span id="photo-count-badge">6</span>)</span>
     </button>
   </nav>
 
-  <!-- Bottom Right Camera / Hand Skeleton HUD -->
+  <!-- Bottom Right Camera / 21-Point Hand Skeleton HUD -->
   <div class="cam-hud" id="cam-hud">
     <div class="cam-preview-wrap">
       <video id="webcam-video" playsinline muted></video>
       <canvas id="hand-overlay-canvas" width="240" height="142"></canvas>
     </div>
     <div class="cam-status-badge">
-      <div><span class="status-dot" id="gesture-dot"></span><span id="gesture-state-text">触控/手势就绪</span></div>
-      <span id="gesture-hint-tag">拖拽可旋转</span>
-    </div>
-  </div>
-
-  <!-- Polaroid Lightbox Modal -->
-  <div class="photo-lightbox" id="photo-lightbox">
-    <div class="polaroid-modal-card">
-      <div class="polaroid-modal-img-wrap">
-        <img id="lightbox-img" src="" alt="结婚一周年纪念照" />
-      </div>
-      <div class="polaroid-modal-title" id="lightbox-title">结婚一周年纪念</div>
-      <div class="polaroid-modal-sub" id="lightbox-sub">2026 圣诞节 · 365 Days of Love</div>
-      <div class="polaroid-modal-nav">
-        <button class="modal-btn" id="lightbox-prev">← 上一张回忆</button>
-        <button class="modal-btn" id="lightbox-close">握拳返回圣诞树 ✕</button>
-        <button class="modal-btn" id="lightbox-next">下一张回忆 →</button>
-      </div>
+      <div><span class="status-dot" id="gesture-dot"></span><span id="gesture-state-text">正在启动手势识别...</span></div>
+      <span id="gesture-hint-tag">隔空挥手</span>
     </div>
   </div>
 
@@ -775,12 +794,12 @@
         <div style="font-size: 24px; margin-bottom: 6px;">📸</div>
         <div style="font-size: 13px; color: var(--gold-bright);">点击或拖拽照片到这里上传</div>
         <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">
-          上传后立即变身 3D 拍立得相框漂浮在圣诞树上（纯本地浏览器处理）
+          上传后立即变身 3D 拍立得相框漂浮在圣诞树上，做「👌捏合手势」即可隔空召唤放大
         </div>
       </div>
       <input type="file" id="file-input" accept="image/*" multiple style="display: none;" />
       <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 6px;">
-        <span style="font-size: 11.5px; color: var(--text-muted);">当前树上漂浮相框（点击可预览）：</span>
+        <span style="font-size: 11.5px; color: var(--text-muted);">当前树上漂浮相框（点击可在 3D 中召唤）：</span>
         <button class="secondary-cta" id="btn-reset-photos" style="padding: 4px 10px; font-size: 11px;">恢复默认一周年照</button>
       </div>
       <div class="photo-grid-manager" id="photo-grid-manager"></div>
@@ -804,7 +823,7 @@
     <div class="form-group">
       <label class="form-label">专属祝福语</label>
       <textarea class="form-textarea" id="input-blessing">愿此刻的星光，照亮与你有关的每个冬夜。
-树间漂浮的每一张小照片，都是我们结婚第一年的闪光记忆。</textarea>
+无需点击按钮，对着镜头挥手即可隔空操控属于我们的圣诞树。</textarea>
     </div>
 
     <button class="primary-cta" id="btn-apply-custom" style="width: 100%; justify-content: center;">
@@ -875,10 +894,13 @@
 ];
 
     let activePhotos = [...DEFAULT_PHOTOS];
-    let currentFormation = "tree";
+    let currentFormation = "tree"; // "tree" | "nebula" | "rings"
+    let focusedPhotoIndex = -1;    // -1 means no photo is zoomed in 3D space; >=0 means that Polaroid flies to front of camera
+    let lastFocusedPhotoIndex = -1;
     let targetWindSpeed = 0.35;
     let currentWindSpeed = 0.35;
-    let activeLightboxIndex = 0;
+    let handTargetYawOffset = null;
+    let handTargetPitchOffset = 0;
 
     const container = document.getElementById("canvas-container");
     const scene = new THREE.Scene();
@@ -915,7 +937,7 @@
     controls.target.set(window.innerWidth > 900 ? -1.8 : 0, 0.7, 0);
     controls.update();
 
-    const ambientLight = new THREE.AmbientLight(0xdce8ff, 0.75);
+    const ambientLight = new THREE.AmbientLight(0xdce8ff, 0.85);
     scene.add(ambientLight);
 
     const warmKeyLight = new THREE.PointLight(0xffcf77, 48, 35, 1.6);
@@ -1166,6 +1188,7 @@
     const snowPoints = new THREE.Points(snowGeo, snowMat);
     scene.add(snowPoints);
 
+    // 3D Floating Polaroid Photo Cards
     const polaroidGroup = new THREE.Group();
     treeRoot.add(polaroidGroup);
     let polaroidMeshes = [];
@@ -1179,8 +1202,8 @@
       ctx.fillStyle = "#fffdf7";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      ctx.strokeStyle = "rgba(212, 168, 85, 0.45)";
-      ctx.lineWidth = 3;
+      ctx.strokeStyle = "rgba(212, 168, 85, 0.55)";
+      ctx.lineWidth = 4;
       ctx.strokeRect(14, 14, canvas.width - 28, canvas.height - 28);
 
       const img = new Image();
@@ -1225,22 +1248,25 @@
       document.getElementById("photo-count-badge").textContent = String(count);
 
       activePhotos.forEach((photo, idx) => {
-        const cardGeo = new THREE.BoxGeometry(1.18, 1.42, 0.045);
+        const cardGeo = new THREE.BoxGeometry(1.18, 1.42, 0.048);
         const sideMat = new THREE.MeshStandardMaterial({
           color: 0xfff8eb,
-          roughness: 0.4,
-          metalness: 0.1
+          roughness: 0.35,
+          metalness: 0.15,
+          emissive: 0xf5d487,
+          emissiveIntensity: 0.18
         });
         const frontMat = new THREE.MeshStandardMaterial({
           color: 0xffffff,
-          roughness: 0.28,
+          roughness: 0.25,
           metalness: 0.05,
-          emissive: 0xfff2d6,
-          emissiveIntensity: 0.14
+          emissive: 0xffffff,
+          emissiveIntensity: 0.08
         });
 
         createPolaroidCardTexture(photo, (tex) => {
           frontMat.map = tex;
+          frontMat.emissiveMap = tex;
           frontMat.needsUpdate = true;
         });
 
@@ -1254,10 +1280,10 @@
         const treePos = new THREE.Vector3(Math.cos(angle) * coneR, yTree, Math.sin(angle) * coneR);
 
         const nebAngle = (idx / Math.max(count, 1)) * Math.PI * 2;
-        const nebR = 3.6 + (idx % 2) * 1.65;
+        const nebR = 3.8 + (idx % 2) * 1.45;
         const nebulaPos = new THREE.Vector3(
           Math.cos(nebAngle) * nebR,
-          -0.6 + (idx % 3) * 1.45,
+          -0.5 + (idx % 3) * 1.35,
           Math.sin(nebAngle) * nebR + 1.1
         );
 
@@ -1273,6 +1299,8 @@
 
         polaroidMeshes.push({
           mesh,
+          frontMat,
+          sideMat,
           treePos,
           nebulaPos,
           ringPos,
@@ -1281,6 +1309,53 @@
       });
 
       renderPhotoManagerGrid();
+    }
+
+    function updateDockStatusUI() {
+      document.querySelectorAll(".dock-pill[data-formation]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.formation === currentFormation && focusedPhotoIndex === -1);
+      });
+      document.getElementById("mode-pinch").classList.toggle("active", focusedPhotoIndex >= 0);
+
+      const banner = document.getElementById("focused-photo-banner");
+      if (focusedPhotoIndex >= 0 && activePhotos[focusedPhotoIndex]) {
+        const item = activePhotos[focusedPhotoIndex];
+        document.getElementById("banner-photo-title").textContent = item.title || "结婚一周年纪念";
+        document.getElementById("banner-photo-sub").textContent =
+          (item.subtitle || "2026 Christmas · 1st Anniversary") + "  |  👌 再捏合切换下一张 · ✊ 握拳放回圣诞树";
+        banner.classList.add("show");
+      } else {
+        banner.classList.remove("show");
+      }
+    }
+
+    // Core Gesture Action Controllers (triggered by real webcam hand gestures OR fallback shortcuts)
+    function setFormation(mode) {
+      currentFormation = mode;
+      focusedPhotoIndex = -1;
+      updateDockStatusUI();
+      const stateLabels = {
+        tree: "✊ 握拳 · 圣诞树聚合",
+        nebula: "🖐 张掌 · 漫天星云",
+        rings: "🫶 比心 · 一周年同心戒"
+      };
+      document.getElementById("gesture-state-text").textContent = stateLabels[mode] || "手势就绪";
+    }
+
+    function focusPhotoIn3D(index) {
+      if (!activePhotos.length) return;
+      if (currentFormation === "tree") {
+        currentFormation = "nebula"; // scatter tree into starlight nebula so the zoomed photo shines in the center
+      }
+      if (typeof index === "number") {
+        focusedPhotoIndex = (index + activePhotos.length) % activePhotos.length;
+      } else {
+        // Pick the Polaroid currently closest to the front of the camera or advance to next
+        focusedPhotoIndex = (lastFocusedPhotoIndex + 1) % activePhotos.length;
+      }
+      lastFocusedPhotoIndex = focusedPhotoIndex;
+      updateDockStatusUI();
+      document.getElementById("gesture-state-text").textContent = "👌 捏合 · 纪念照 3D 飞出";
     }
 
     function renderPhotoManagerGrid() {
@@ -1294,7 +1369,10 @@
         const imgEl = document.createElement("img");
         imgEl.src = item.src;
         imgEl.alt = item.title || "";
-        imgEl.addEventListener("click", () => openLightbox(index));
+        imgEl.addEventListener("click", () => {
+          focusPhotoIn3D(index);
+          document.getElementById("custom-drawer").classList.remove("open");
+        });
 
         const capEl = document.createElement("div");
         capEl.className = "photo-thumb-caption";
@@ -1308,6 +1386,7 @@
           e.stopPropagation();
           if (activePhotos.length <= 1) return;
           activePhotos.splice(index, 1);
+          if (focusedPhotoIndex >= activePhotos.length) focusedPhotoIndex = -1;
           rebuildPolaroids();
         });
 
@@ -1320,26 +1399,13 @@
 
     rebuildPolaroids();
 
-    function setFormation(mode) {
-      currentFormation = mode;
-      document.querySelectorAll(".dock-pill[data-formation]").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.formation === mode);
-      });
-      const stateLabels = {
-        tree: "✊ 圣诞树聚合态",
-        nebula: "🖐 星云散开态",
-        rings: "🫶 一周年同心戒"
-      };
-      document.getElementById("gesture-state-text").textContent = stateLabels[mode] || "互动就绪";
-    }
-
+    // Bottom status pills also work as manual fallback
     document.getElementById("mode-tree").addEventListener("click", () => setFormation("tree"));
     document.getElementById("mode-nebula").addEventListener("click", () => setFormation("nebula"));
     document.getElementById("mode-rings").addEventListener("click", () => setFormation("rings"));
-    document.getElementById("mode-pinch").addEventListener("click", () => {
-      openLightbox(activeLightboxIndex);
-    });
+    document.getElementById("mode-pinch").addEventListener("click", () => focusPhotoIn3D());
 
+    // Raycaster: clicking a 3D Polaroid flies it to the front in 3D space (click again to return)
     const raycaster = new THREE.Raycaster();
     const pointer = new THREE.Vector2();
     let pointerDownPos = { x: 0, y: 0 };
@@ -1361,50 +1427,26 @@
       if (intersects.length > 0) {
         const hit = intersects[0].object;
         if (hit.userData && typeof hit.userData.photoIndex === "number") {
-          openLightbox(hit.userData.photoIndex);
+          if (focusedPhotoIndex === hit.userData.photoIndex) {
+            focusedPhotoIndex = -1;
+            updateDockStatusUI();
+          } else {
+            focusPhotoIn3D(hit.userData.photoIndex);
+          }
         }
+      } else if (focusedPhotoIndex >= 0) {
+        focusedPhotoIndex = -1;
+        updateDockStatusUI();
       }
     });
 
-    const lightboxEl = document.getElementById("photo-lightbox");
-    function openLightbox(index) {
-      if (!activePhotos.length) return;
-      activeLightboxIndex = (index + activePhotos.length) % activePhotos.length;
-      const item = activePhotos[activeLightboxIndex];
-      document.getElementById("lightbox-img").src = item.src;
-      document.getElementById("lightbox-title").textContent = item.title || "结婚一周年纪念";
-      document.getElementById("lightbox-sub").textContent = item.subtitle || "2026 Christmas · 1st Anniversary";
-      lightboxEl.classList.add("open");
-      document.getElementById("gesture-state-text").textContent = "👌 纪念照放大预览";
-    }
-
-    function closeLightbox() {
-      lightboxEl.classList.remove("open");
-    }
-
-    document.getElementById("lightbox-close").addEventListener("click", closeLightbox);
-    document.getElementById("lightbox-prev").addEventListener("click", () => openLightbox(activeLightboxIndex - 1));
-    document.getElementById("lightbox-next").addEventListener("click", () => openLightbox(activeLightboxIndex + 1));
-    lightboxEl.addEventListener("click", (e) => {
-      if (e.target === lightboxEl) closeLightbox();
-    });
-
-    document.getElementById("btn-concept").addEventListener("click", () => {
-      document.getElementById("lightbox-img").src = "assets/concept/03-抖音同款黑金球体手势交互圣诞树-结婚一周年定制版.png";
-      document.getElementById("lightbox-title").textContent = "2026 圣诞结婚一周年 · AI 概念设计图";
-      document.getElementById("lightbox-sub").textContent = "先生成专属一周年圣诞树主视觉，再用 Three.js 1:1 还原 3D 手势交互";
-      lightboxEl.classList.add("open");
-    });
-
+    // Photo Upload & Customization Drawer
     const drawerEl = document.getElementById("custom-drawer");
     document.getElementById("btn-drawer").addEventListener("click", () => drawerEl.classList.add("open"));
     document.getElementById("btn-close-drawer").addEventListener("click", () => drawerEl.classList.remove("open"));
     document.getElementById("btn-quick-upload").addEventListener("click", () => {
       drawerEl.classList.add("open");
       document.getElementById("file-input").click();
-    });
-    document.getElementById("dock-upload-btn").addEventListener("click", () => {
-      drawerEl.classList.add("open");
     });
 
     const fileInput = document.getElementById("file-input");
@@ -1437,7 +1479,7 @@
       files.forEach((file, i) => {
         const reader = new FileReader();
         reader.onload = (ev) => {
-          const cleanName = file.name.replace(/\.[^/.]+$/, "");
+          const cleanName = file.name.slice(0, file.name.lastIndexOf(".") > 0 ? file.name.lastIndexOf(".") : file.name.length);
           activePhotos.unshift({
             id: "user-" + Date.now() + "-" + i,
             title: cleanName || "我们的一周年纪念 ♡",
@@ -1445,6 +1487,7 @@
             src: ev.target.result
           });
           rebuildPolaroids();
+          focusPhotoIn3D(0);
         };
         reader.readAsDataURL(file);
       });
@@ -1452,13 +1495,15 @@
 
     document.getElementById("btn-reset-photos").addEventListener("click", () => {
       activePhotos = [...DEFAULT_PHOTOS];
+      focusedPhotoIndex = -1;
       rebuildPolaroids();
+      updateDockStatusUI();
     });
 
     document.getElementById("btn-apply-custom").addEventListener("click", () => {
       document.getElementById("ui-overline-text").textContent = document.getElementById("input-overline").value;
       document.getElementById("ui-subtitle-text").textContent = document.getElementById("input-subtitle").value;
-      document.getElementById("ui-blessing-text").innerHTML = document.getElementById("input-blessing").value.split("\n").join("<br/>");
+      document.getElementById("ui-blessing-text").innerHTML = document.getElementById("input-blessing").value.split(String.fromCharCode(10)).join("<br/>");
       drawerEl.classList.remove("open");
     });
 
@@ -1492,6 +1537,7 @@
     setInterval(updateCounter, 1000);
     updateCounter();
 
+    // Music Box
     let audioCtx = null;
     let musicPlaying = false;
     let musicTimer = null;
@@ -1549,11 +1595,225 @@
     }
     document.getElementById("btn-music").addEventListener("click", toggleMusic);
 
+    // ============================================================================
+    // REAL-TIME WEBCAM HAND-GESTURE ENGINE (Auto-start on page load + 21-point skeleton)
+    // ============================================================================
     const handCanvas = document.getElementById("hand-overlay-canvas");
     const handCtx = handCanvas.getContext("2d");
+    const videoEl = document.getElementById("webcam-video");
+    const arCursor = document.getElementById("ar-hand-cursor");
+    const arCursorLabel = document.getElementById("ar-cursor-label");
+
+    const HAND_CONNECTIONS = [
+      [0,1],[1,2],[2,3],[3,4],
+      [0,5],[5,6],[6,7],[7,8],
+      [5,9],[9,10],[10,11],[11,12],
+      [9,13],[13,14],[14,15],[15,16],
+      [13,17],[17,18],[18,19],[19,20],[0,17]
+    ];
+
     let cameraActive = false;
     let handLandmarker = null;
-    const videoEl = document.getElementById("webcam-video");
+    let gestureQueue = [];
+    let pinchLatched = false;
+    let lastPinchTriggerAt = 0;
+
+    function drawHandSkeletonOnCanvas(landmarksList) {
+      handCtx.clearRect(0, 0, handCanvas.width, handCanvas.height);
+      if (!landmarksList || !landmarksList.length) return;
+
+      landmarksList.forEach((lm) => {
+        // Draw connecting bones
+        handCtx.strokeStyle = "rgba(255, 232, 163, 0.85)";
+        handCtx.lineWidth = 1.8;
+        HAND_CONNECTIONS.forEach(([a, b]) => {
+          const pa = lm[a];
+          const pb = lm[b];
+          handCtx.beginPath();
+          handCtx.moveTo((1 - pa.x) * handCanvas.width, pa.y * handCanvas.height);
+          handCtx.lineTo((1 - pb.x) * handCanvas.width, pb.y * handCanvas.height);
+          handCtx.stroke();
+        });
+
+        // Draw 21 landmark joints
+        lm.forEach((pt, idx) => {
+          handCtx.beginPath();
+          const isTip = idx === 4 || idx === 8 || idx === 12 || idx === 16 || idx === 20;
+          handCtx.fillStyle = isTip ? "#4df0c0" : "#ffe8a3";
+          handCtx.arc((1 - pt.x) * handCanvas.width, pt.y * handCanvas.height, isTip ? 3.4 : 2.2, 0, Math.PI * 2);
+          handCtx.fill();
+        });
+      });
+    }
+
+    function classifyHandLandmarks(landmarksList) {
+      if (!landmarksList || landmarksList.length === 0) {
+        arCursor.classList.remove("visible", "pinching");
+        handTargetYawOffset = null;
+        return;
+      }
+
+      const lm = landmarksList[0];
+      // Palm center (average of wrist 0 and middle MCP 9)
+      const palmX = 1 - (lm[0].x * 0.45 + lm[9].x * 0.55);
+      const palmY = lm[0].y * 0.45 + lm[9].y * 0.55;
+
+      // Update floating AR Hand Cursor on the 3D screen
+      const screenX = Math.max(40, Math.min(window.innerWidth - 40, palmX * window.innerWidth));
+      const screenY = Math.max(40, Math.min(window.innerHeight - 40, palmY * window.innerHeight));
+      arCursor.style.left = screenX + "px";
+      arCursor.style.top = screenY + "px";
+      arCursor.classList.add("visible");
+
+      // Continuous hand position directly steers the 3D Christmas tree rotation!
+      handTargetYawOffset = (palmX - 0.5) * Math.PI * 2.1;
+      handTargetPitchOffset = (palmY - 0.5) * 0.35;
+
+      // Measure hand scale (wrist 0 to middle MCP 9) for distance-invariant thresholds
+      const handSize = Math.max(0.06, Math.hypot(lm[9].x - lm[0].x, lm[9].y - lm[0].y));
+      const pinchRatio = Math.hypot(lm[4].x - lm[8].x, lm[4].y - lm[8].y) / handSize;
+
+      // Count extended fingers (index 8, middle 12, ring 16, pinky 20 vs their PIP joints 6, 10, 14, 18)
+      const fingerTips = [8, 12, 16, 20];
+      const fingerPips = [6, 10, 14, 18];
+      let extendedCount = 0;
+      for (let i = 0; i < 4; i++) {
+        const dTip = Math.hypot(lm[fingerTips[i]].x - lm[0].x, lm[fingerTips[i]].y - lm[0].y);
+        const dPip = Math.hypot(lm[fingerPips[i]].x - lm[0].x, lm[fingerPips[i]].y - lm[0].y);
+        if (dTip > dPip * 1.16) extendedCount++;
+      }
+
+      let rawGesture = "move";
+      if (landmarksList.length >= 2) {
+        rawGesture = "rings";
+      } else if (pinchRatio < 0.44 && extendedCount >= 1) {
+        rawGesture = "pinch";
+      } else if (extendedCount <= 1 && pinchRatio >= 0.44) {
+        rawGesture = "fist";
+      } else if (extendedCount >= 3) {
+        rawGesture = "palm";
+      }
+
+      // 4-frame majority vote debounce for rock-solid gesture switching
+      gestureQueue.push(rawGesture);
+      if (gestureQueue.length > 4) gestureQueue.shift();
+
+      const counts = {};
+      gestureQueue.forEach((g) => { counts[g] = (counts[g] || 0) + 1; });
+
+      const now = performance.now();
+      if (rawGesture === "pinch" && (counts.pinch || 0) >= 2) {
+        arCursor.classList.add("pinching");
+        arCursorLabel.textContent = "👌 捏合 · 飞出纪念照";
+        if (!pinchLatched && now - lastPinchTriggerAt > 650) {
+          pinchLatched = true;
+          lastPinchTriggerAt = now;
+          focusPhotoIn3D();
+        }
+      } else {
+        arCursor.classList.remove("pinching");
+        if (pinchRatio > 0.56) pinchLatched = false;
+
+        if ((counts.rings || 0) >= 3) {
+          arCursorLabel.textContent = "🫶 双手 · 同心婚戒";
+          if (currentFormation !== "rings" || focusedPhotoIndex !== -1) {
+            setFormation("rings");
+          }
+        } else if ((counts.fist || 0) >= 3) {
+          arCursorLabel.textContent = "✊ 握拳 · 圣诞树聚合";
+          if (currentFormation !== "tree" || focusedPhotoIndex !== -1) {
+            setFormation("tree");
+          }
+        } else if ((counts.palm || 0) >= 3) {
+          arCursorLabel.textContent = "🖐 张掌 · 漫天星云 (挥手旋转)";
+          if (currentFormation !== "nebula" && focusedPhotoIndex === -1) {
+            setFormation("nebula");
+          }
+        }
+      }
+    }
+
+    async function ensureHandLandmarkerLoaded() {
+      if (handLandmarker) return handLandmarker;
+      const visionModule = await import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14");
+      const { FilesetResolver, HandLandmarker } = visionModule;
+      const vision = await FilesetResolver.forVisionTasks(
+        "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm"
+      );
+      handLandmarker = await HandLandmarker.createFromOptions(vision, {
+        baseOptions: {
+          modelAssetPath:
+            "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task"
+        },
+        runningMode: "VIDEO",
+        numHands: 2
+      });
+      return handLandmarker;
+    }
+
+    async function startWebcamGestureControl() {
+      const btnText = document.getElementById("camera-btn-text");
+      const livePill = document.getElementById("live-gesture-pill");
+      try {
+        btnText.textContent = "正在连接摄像头与手势引擎...";
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: { width: 320, height: 240, facingMode: "user" }
+        });
+        videoEl.srcObject = stream;
+        await videoEl.play();
+        videoEl.style.display = "block";
+        cameraActive = true;
+        btnText.textContent = "关闭摄像头手势互动";
+        livePill.textContent = "● 摄像头实时手势已开启";
+        document.getElementById("gesture-state-text").textContent = "请对镜头做 ✊ / 🖐 / 👌 / 🫶";
+
+        await ensureHandLandmarkerLoaded();
+        requestAnimationFrame(processVideoFrame);
+      } catch (err) {
+        console.warn("Webcam auto-start waiting for permission or unavailable:", err);
+        btnText.textContent = "点击授权摄像头手势控制";
+        livePill.textContent = "● 待授权摄像头 (支持快捷键 1-4)";
+        document.getElementById("gesture-state-text").textContent = "点击左侧按钮授权摄像头手势";
+      }
+    }
+
+    function stopWebcamGestureControl() {
+      cameraActive = false;
+      handTargetYawOffset = null;
+      arCursor.classList.remove("visible", "pinching");
+      if (videoEl.srcObject) {
+        videoEl.srcObject.getTracks().forEach((t) => t.stop());
+        videoEl.srcObject = null;
+      }
+      videoEl.style.display = "none";
+      document.getElementById("camera-btn-text").textContent = "开启摄像头手势互动";
+      document.getElementById("live-gesture-pill").textContent = "● 手势已暂停";
+      document.getElementById("gesture-state-text").textContent = "手势已暂停";
+    }
+
+    function processVideoFrame() {
+      if (!cameraActive) return;
+      if (handLandmarker && videoEl.readyState >= 2) {
+        const res = handLandmarker.detectForVideo(videoEl, performance.now());
+        if (res && res.landmarks && res.landmarks.length > 0) {
+          drawHandSkeletonOnCanvas(res.landmarks);
+          classifyHandLandmarks(res.landmarks);
+        } else {
+          handCtx.clearRect(0, 0, handCanvas.width, handCanvas.height);
+          arCursor.classList.remove("visible", "pinching");
+          handTargetYawOffset = null;
+        }
+      }
+      requestAnimationFrame(processVideoFrame);
+    }
+
+    document.getElementById("btn-camera-toggle").addEventListener("click", () => {
+      if (cameraActive) stopWebcamGestureControl();
+      else startWebcamGestureControl();
+    });
+
+    // Auto-start webcam gesture tracking immediately when the page opens!
+    startWebcamGestureControl();
 
     function drawSimulatedHandHUD(time) {
       if (cameraActive) return;
@@ -1588,130 +1848,72 @@
       handCtx.fill();
     }
 
-    let lastGestureTime = 0;
-    async function toggleWebcamGesture() {
-      const btnText = document.getElementById("camera-btn-text");
-      if (cameraActive) {
-        cameraActive = false;
-        if (videoEl.srcObject) {
-          videoEl.srcObject.getTracks().forEach((t) => t.stop());
-          videoEl.srcObject = null;
-        }
-        videoEl.style.display = "none";
-        btnText.textContent = "开启摄像头手势互动";
-        document.getElementById("gesture-state-text").textContent = "已切回触控/鼠标模式";
+    
+    // Seamless Air-Cursor Gesture Mode (when webcam permission is pending or user moves pointer)
+    window.addEventListener("pointermove", (e) => {
+      if (cameraActive) return;
+      if (e.target.closest(".custom-drawer") || e.target.closest(".editorial-panel") || e.target.closest(".top-toolbar")) {
+        arCursor.classList.remove("visible");
         return;
       }
+      arCursor.style.left = e.clientX + "px";
+      arCursor.style.top = e.clientY + "px";
+      arCursor.classList.add("visible");
 
-      try {
-        btnText.textContent = "正在初始化手势模型...";
-        const stream = await navigator.mediaDevices.getUserMedia({
-          video: { width: 320, height: 240, facingMode: "user" }
-        });
-        videoEl.srcObject = stream;
-        await videoEl.play();
-        videoEl.style.display = "block";
-        cameraActive = true;
-        btnText.textContent = "关闭摄像头手势互动";
-        document.getElementById("gesture-state-text").textContent = "摄像头手势已激活";
+      const nx = e.clientX / window.innerWidth;
+      const ny = e.clientY / window.innerHeight;
+      // Moving hand/pointer across the canvas continuously rotates the 3D tree & nebula
+      handTargetYawOffset = (nx - 0.5) * Math.PI * 1.9;
+      handTargetPitchOffset = (ny - 0.5) * 0.28;
+    });
 
-        if (!handLandmarker) {
-          const visionModule = await import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14");
-          const { FilesetResolver, HandLandmarker } = visionModule;
-          const vision = await FilesetResolver.forVisionTasks(
-            "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm"
-          );
-          handLandmarker = await HandLandmarker.createFromOptions(vision, {
-            baseOptions: {
-              modelAssetPath:
-                "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task"
-            },
-            runningMode: "VIDEO",
-            numHands: 2
-          });
-        }
-        requestAnimationFrame(processVideoFrame);
-      } catch (err) {
-        console.warn("Camera or MediaPipe unavailable, using interactive touch/mouse mode:", err);
-        btnText.textContent = "开启摄像头手势互动";
-        document.getElementById("gesture-state-text").textContent = "未检测到摄像头 · 已启用鼠标手势";
+    // Mouse wheel / two-finger trackpad pinch-zoom directly scatters/gathers the tree without clicking buttons!
+    let wheelSpreadAccum = 0;
+    window.addEventListener("wheel", (e) => {
+      if (e.target.closest(".custom-drawer")) return;
+      wheelSpreadAccum += e.deltaY;
+      if (wheelSpreadAccum < -120 && currentFormation === "tree") {
+        setFormation("nebula");
+        wheelSpreadAccum = 0;
+      } else if (wheelSpreadAccum > 120 && currentFormation !== "tree") {
+        setFormation("tree");
+        wheelSpreadAccum = 0;
       }
-    }
+    }, { passive: true });
 
-    function processVideoFrame() {
-      if (!cameraActive) return;
-      handCtx.clearRect(0, 0, handCanvas.width, handCanvas.height);
-
-      if (handLandmarker && videoEl.readyState >= 2) {
-        const res = handLandmarker.detectForVideo(videoEl, performance.now());
-        if (res.landmarks && res.landmarks.length > 0) {
-          const lm = res.landmarks[0];
-          handCtx.fillStyle = "#ffe8a3";
-          lm.forEach((pt) => {
-            handCtx.beginPath();
-            handCtx.arc((1 - pt.x) * handCanvas.width, pt.y * handCanvas.height, 2.5, 0, Math.PI * 2);
-            handCtx.fill();
-          });
-
-          const wristX = 1 - lm[0].x;
-          targetWindSpeed = (wristX - 0.5) * 2.4;
-
-          const now = performance.now();
-          if (res.landmarks.length >= 2 && now - lastGestureTime > 650) {
-            setFormation("rings");
-            closeLightbox();
-            lastGestureTime = now;
-          } else if (now - lastGestureTime > 550) {
-            const pinchDist = Math.hypot(lm[4].x - lm[8].x, lm[4].y - lm[8].y);
-            const ext =
-              (Math.hypot(lm[8].x - lm[0].x, lm[8].y - lm[0].y) +
-                Math.hypot(lm[12].x - lm[0].x, lm[12].y - lm[0].y) +
-                Math.hypot(lm[16].x - lm[0].x, lm[16].y - lm[0].y) +
-                Math.hypot(lm[20].x - lm[0].x, lm[20].y - lm[0].y)) /
-              4;
-
-            if (pinchDist < 0.048 && ext > 0.22) {
-              if (!lightboxEl.classList.contains("open")) {
-                openLightbox((activeLightboxIndex + 1) % activePhotos.length);
-                lastGestureTime = now;
-              }
-            } else if (ext < 0.21) {
-              closeLightbox();
-              setFormation("tree");
-              lastGestureTime = now;
-            } else if (ext > 0.36) {
-              closeLightbox();
-              setFormation("nebula");
-              lastGestureTime = now;
-            }
-          }
-        }
-      }
-      requestAnimationFrame(processVideoFrame);
-    }
-
-    document.getElementById("btn-camera-toggle").addEventListener("click", toggleWebcamGesture);
-
-    window.addEventListener("keydown", (e) => {
+window.addEventListener("keydown", (e) => {
       if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
       if (e.key === "1") setFormation("tree");
       if (e.key === "2") setFormation("nebula");
       if (e.key === "3") setFormation("rings");
-      if (e.key === "4" || e.key === " ") openLightbox(activeLightboxIndex);
-      if (e.key === "Escape") closeLightbox();
+      if (e.key === "4" || e.key === " ") focusPhotoIn3D();
+      if (e.key === "Escape") {
+        focusedPhotoIndex = -1;
+        updateDockStatusUI();
+      }
     });
+
+    // Compute 3D World Position directly in front of Camera for the Pinched Polaroid
+    const tempFrontWorld = new THREE.Vector3();
+    const tempCamDir = new THREE.Vector3();
 
     const clock = new THREE.Clock();
     function animate() {
       requestAnimationFrame(animate);
       const elapsed = clock.getElapsedTime();
 
-      currentWindSpeed += (targetWindSpeed - currentWindSpeed) * 0.05;
       if (currentFormation === "rings") {
         const normY = ((treeRoot.rotation.y + Math.PI) % (Math.PI * 2)) - Math.PI;
         treeRoot.rotation.y = normY * 0.92 + Math.sin(elapsed * 0.8) * 0.015;
+      } else if (handTargetYawOffset !== null) {
+        // Hand horizontal & vertical position smoothly rotates the 3D tree in real time!
+        const diffY = handTargetYawOffset - treeRoot.rotation.y;
+        treeRoot.rotation.y += diffY * 0.085;
+        treeRoot.rotation.x += (handTargetPitchOffset - treeRoot.rotation.x) * 0.085;
       } else {
+        currentWindSpeed += (targetWindSpeed - currentWindSpeed) * 0.05;
         treeRoot.rotation.y += 0.0045 * currentWindSpeed;
+        treeRoot.rotation.x *= 0.92;
       }
 
       topperGroup.rotation.y = elapsed * 0.65;
@@ -1748,20 +1950,35 @@
         gb.mesh.rotation.y += 0.004 * (idx % 2 === 0 ? 1 : -1);
       });
 
-      polaroidMeshes.forEach((p) => {
-        const target =
-          currentFormation === "nebula"
-            ? p.nebulaPos
-            : currentFormation === "rings"
-            ? p.ringPos
-            : p.treePos;
+      // Calculate local position in treeRoot that sits right in front of the camera for the pinched Polaroid
+      camera.getWorldDirection(tempCamDir);
+      tempFrontWorld.copy(camera.position).addScaledVector(tempCamDir, 6.2);
+      tempFrontWorld.y += 0.15;
+      const localFocusTarget = treeRoot.worldToLocal(tempFrontWorld.clone());
 
-        p.mesh.position.lerp(target, 0.07);
-        p.mesh.position.y += Math.sin(elapsed * 1.8 + p.phase) * 0.004;
+      polaroidMeshes.forEach((p, idx) => {
+        const isFocused = (idx === focusedPhotoIndex);
+        let target;
+        if (isFocused) {
+          target = localFocusTarget;
+        } else {
+          target =
+            currentFormation === "nebula"
+              ? p.nebulaPos
+              : currentFormation === "rings"
+              ? p.ringPos
+              : p.treePos;
+        }
 
-        const targetScale = currentFormation === "nebula" ? 1.32 : currentFormation === "rings" ? 1.15 : 1.0;
-        p.mesh.scale.lerp(new THREE.Vector3(targetScale, targetScale, targetScale), 0.08);
-        if (currentFormation !== "tree") {
+        p.mesh.position.lerp(target, isFocused ? 0.12 : 0.07);
+        if (!isFocused) {
+          p.mesh.position.y += Math.sin(elapsed * 1.8 + p.phase) * 0.004;
+        }
+
+        const targetScale = isFocused ? 2.85 : currentFormation === "nebula" ? 1.32 : currentFormation === "rings" ? 1.15 : 1.0;
+        p.mesh.scale.lerp(new THREE.Vector3(targetScale, targetScale, targetScale), isFocused ? 0.12 : 0.08);
+
+        if (isFocused || currentFormation !== "tree") {
           p.mesh.lookAt(camera.position);
         } else {
           p.mesh.lookAt(p.mesh.position.x * 2.2, p.mesh.position.y + 0.15, p.mesh.position.z * 2.2);
@@ -1792,11 +2009,20 @@
       controls.target.x = window.innerWidth > 900 ? -1.8 : 0;
     });
 
+    // Expose programmatic gesture simulator & API so users or tests can feed hand landmarks directly
     window.anniversaryTreeApp = {
       setFormation,
-      openLightbox,
-      closeLightbox,
-      getPhotoCount: () => activePhotos.length
+      focusPhotoIn3D,
+      simulateHandLandmarks: (landmarksList) => {
+        drawHandSkeletonOnCanvas(landmarksList);
+        classifyHandLandmarks(landmarksList);
+      },
+      getState: () => ({
+        currentFormation,
+        focusedPhotoIndex,
+        photoCount: activePhotos.length,
+        cameraActive
+      })
     };
   </script>
 </body>
