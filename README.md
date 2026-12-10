@@ -36,20 +36,35 @@ yang-media-skill/
 
 ## 安装到本机 Agent
 
+需要已安装 Node.js 和 npm。使用 Skills CLI 直接从 GitHub 安装，无需手动克隆仓库。
+
+交互式选择需要的 Skill 和目标 Agent（Codex / Claude Code / Cursor 等）：
+
 ```bash
-cp -R skills/creator-content-radar ~/.codex/skills/creator-content-radar
-cp -R skills/creator-content-radar ~/.claude/skills/creator-content-radar
-cp -R skills/creator-content-radar ~/.cursor/skills/creator-content-radar
-cp -R skills/video-deconstruct ~/.codex/skills/video-deconstruct
-cp -R skills/video-deconstruct ~/.claude/skills/video-deconstruct
-cp -R skills/video-deconstruct ~/.cursor/skills/video-deconstruct
-cp -R skills/last30days ~/.codex/skills/last30days
-cp -R skills/last30days ~/.claude/skills/tools/last30days
-cp -R skills/last30days ~/.cursor/skills/last30days
-cp -R skills/threejs-gesture-christmas-tree ~/.codex/skills/threejs-gesture-christmas-tree
-cp -R skills/threejs-gesture-christmas-tree ~/.claude/skills/threejs-gesture-christmas-tree
-cp -R skills/threejs-gesture-christmas-tree ~/.cursor/skills/threejs-gesture-christmas-tree
+npx skills add smile199705/yang-media-skill
 ```
+
+只安装圣诞树 Skill：
+
+```bash
+npx skills add smile199705/yang-media-skill --skill threejs-gesture-christmas-tree
+```
+
+直接全局安装到 Codex：
+
+```bash
+npx skills add smile199705/yang-media-skill --skill threejs-gesture-christmas-tree -a codex -g -y
+```
+
+`--skill` 可替换为「已收录」表中的任意 Skill 名称；`-a` 可改为 `claude-code` 或 `cursor`。`-g` 表示全局安装，去掉则安装到当前项目；`-y` 表示跳过确认提示。
+
+仅查看可安装的 Skill：
+
+```bash
+npx skills add smile199705/yang-media-skill --list
+```
+
+完整参数见 [Skills CLI 官方文档](https://github.com/vercel-labs/skills/blob/main/docs/commands.md)。
 
 ## 合规
 
