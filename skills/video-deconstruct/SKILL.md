@@ -30,7 +30,7 @@ tags: [video, deconstruct, self-media, topic-library, workflow]
 
 **主动触发**：拆解这条视频 / 分析这条对标 / 爆款拆解 / 提取可复刻点 / 拆解入库 / 拆解这个博主 / 分析某博主的内容。
 
-**不适用**：已有拆解文档要写脚本（走方法论⑦）；纯文字情报采集（走 `content-intelligence-flow`）；已选定选题要出创作文档（走 `zhiyu-content-flow`）。
+**不适用**：已有拆解文档要写脚本（走方法论⑦）；纯文字情报采集（走 `content-intelligence-flow`）；已选定选题要出创作文档（走 `yang-content-flow`）。
 
 ## Resources
 

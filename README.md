@@ -1,13 +1,13 @@
-# zhiyu-media-skill
+# yang-media-skill
 
-知屿自媒体相关 Agent Skills 集合仓库。每个 Skill 独立成目录，可分别安装到 Codex / Claude Code / Cursor。
+yang 自媒体相关 Agent Skills 集合仓库。每个 Skill 独立成目录，可分别安装到 Codex / Claude Code / Cursor。
 
-仓库：https://github.com/smile199705/zhiyu-media-skill
+仓库：https://github.com/smile199705/yang-media-skill
 
 ## 目录结构
 
 ```text
-zhiyu-media-skill/
+yang-media-skill/
 ├── README.md
 └── skills/
     ├── creator-content-radar/     # 博主内容拆解雷达
